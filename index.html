@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanilla Notes | Tatlı Tarifleri</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap');
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#fff9f0;
+  color:#705044;
+  font-family:'Quicksand',sans-serif;
+}
+h1,h2,h3{
+  font-family:'Playfair Display',Georgia,serif;
+}
+header{
+  background:#fffaf4;
+  text-align:center;
+  padding:28px 15px;
+  border-bottom:1px solid #efd6cd;
+}
+.logo{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:44px;
+  font-style:italic;
+}
+.ribbon{font-size:28px}
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:24px;
+  margin-top:18px;
+}
+nav a{
+  color:#805e51;
+  text-decoration:none;
+  font-weight:600;
+  font-size:14px;
+}
+nav a:hover{color:#c46e87}
+.hero{
+  max-width:1150px;
+  margin:auto;
+  min-height:480px;
+  padding:65px 30px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+.eyebrow{
+  color:#b8788a;
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:700;
+}
+.hero h1{
+  font-size:clamp(38px,5vw,64px);
+  line-height:1.13;
+  font-weight:400;
+  margin:20px 0;
+}
+.hero p{
+  line-height:1.9;
+  color:#96796b;
+  max-width:440px;
+}
+.btn{
+  display:inline-block;
+  padding:14px 26px;
+  background:#efc7d2;
+  border:0;
+  border-radius:30px;
+  color:#704752;
+  text-decoration:none;
+  cursor:pointer;
+  font:600 15px 'Quicksand',sans-serif;
+}
+.btn:hover{background:#e7aabd}
+.collage{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  padding:15px;
+}
+.polaroid{
+  position:relative;
+  background:white;
+  padding:9px 9px 25px;
+  box-shadow:0 6px 20px #74554420;
+  transform:rotate(-4deg);
+  transition:transform .3s;
+}
+.polaroid:first-child{
+  grid-column:span 2;
+  width:75%;
+  justify-self:center;
+  transform:rotate(3deg);
+}
+.polaroid:hover{transform:rotate(0) scale(1.03)}
+.polaroid:before{
+  content:'';
+  position:absolute;
+  width:65px;
+  height:20px;
+  background:#eab9c4bb;
+  left:40%;
+  top:-9px;
+  z-index:1;
+}
+.photo{
+  position:relative;
+  background:#f3ded8;
+  min-height:150px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+.photo span{font-size:38px}
+.photo img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.polaroid:first-child .photo{height:220px}
+.bow{
+  position:absolute;
+  top:0;
+  right:0;
+  font-size:42px;
+  z-index:2;
+}
+.strip{
+  height:22px;
+  background-color:#fff5f0;
+  background-image:
+    repeating-linear-gradient(90deg,#dc8b9c44 0 12px,transparent 12px 24px),
+    repeating-linear-gradient(0deg,#dc8b9c44 0 12px,transparent 12px 24px);
+}
+section{padding:55px 24px}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:36px;font-weight:400;margin:12px}
+.heading p{color:#a28477}
+.search{
+  display:block;
+  margin:25px auto;
+  width:min(100%,430px);
+  padding:15px 22px;
+  border:1px solid #e8c7c2;
+  border-radius:30px;
+  background:#fff;
+  color:#705044;
+  font:inherit;
+  outline-color:#c98d9f;
+}
+.recipes{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+.recipe{
+  background:var(--paper);
+  padding:16px;
+  border-radius:5px 25px 5px 25px;
+  box-shadow:0 5px 18px #63433812;
+  cursor:pointer;
+  transition:transform .3s;
+}
+.recipe:hover{transform:translateY(-7px)}
+.recipe .photo{
+  height:240px;
+  border:7px solid white;
+  border-bottom-width:20px;
+}
+.recipe h3{font-size:21px;margin-bottom:10px}
+.recipe small{color:#97796d}
+.recipe button{
+  background:transparent;
+  border:0;
+  color:#80594e;
+  cursor:pointer;
+  font:600 14px 'Quicksand',sans-serif;
+  padding:12px 0 0;
+}
+.about{
+  text-align:center;
+  max-width:650px;
+  margin:20px auto 55px;
+  padding:40px;
+  background:#f9e8e6;
+  border:2px dashed #ddb2bb;
+  border-radius:20px;
+  line-height:1.8;
+}
+footer{
+  text-align:center;
+  background:#f2dce0;
+  padding:25px;
+  font-size:13px;
+}
+dialog{
+  border:0;
+  border-radius:18px;
+  padding:24px;
+  width:min(920px,94vw);
+  max-height:90vh;
+  background:#fff9ef;
+  color:#705044;
+  overflow:auto;
+}
+dialog::backdrop{background:#51372d99}
+.close{
+  float:right;
+  border:0;
+  background:transparent;
+  font-size:25px;
+  cursor:pointer;
+  color:#705044;
+}
+.book{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  perspective:1600px;
+  margin-top:22px;
+}
+.paper{
+  padding:25px;
+  min-height:350px;
+  background:#fffdf6;
+  border:1px solid #e6d6c1;
+}
+.left{
+  border-radius:12px 0 0 12px;
+  box-shadow:inset -10px 0 20px #62452e12;
+}
+.right{
+  border-radius:0 12px 12px 0;
+  transform-origin:left center;
+  box-shadow:inset 10px 0 20px #62452e12;
+  transition:transform .28s ease;
+}
+.right.turn{transform:rotateY(-90deg)}
+.book .photo{height:230px;border:6px solid white}
+.book h2{font-weight:400}
+.book p{line-height:1.8}
+.controls{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding-top:20px;
+}
+@media(max-width:700px){
+  .hero{grid-template-columns:1fr;padding:35px 24px;gap:20px}
+  .recipes{grid-template-columns:repeat(2,1fr);gap:12px}
+  .recipe{padding:10px}
+  .recipe .photo{height:165px}
+  .recipe h3{font-size:17px}
+  .book{grid-template-columns:1fr}
+  .paper{min-height:220px;border-radius:8px}
+  .logo{font-size:36px}
+  nav{gap:15px}
+  .about{margin:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header id="anasayfa">
+  <div class="ribbon">🎀</div>
+  <div class="logo">Vanilla Notes</div>
+  <nav>
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#tarifler">Tarifler</a>
+    <a href="#hakkimda">Hakkımda</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <div>
+    <div class="eyebrow">♡ HOMEMADE WITH LOVE</div>
+    <h1>Vanilla Notes<br><em>Tatlı tarif defterim.</em></h1>
+    <p>
+      Kendi mutfağımda hazırladığım tatlılar,
+      denediğim tarifler ve tatlıya dair küçük notlar.
+    </p>
+    <a class="btn" href="#tarifler">Tariflerimi Keşfet ♡</a>
+  </div>
+
+  <div class="collage">
+    <span class="bow">🎀</span>
+    <div class="polaroid">
+      <div class="photo">
+        <span>🍓</span>
+        <img src="tatli-02.jpg" alt="Meyveli tatlı" onerror="this.hidden=true;this.style.display='none'">
+      </div>
+    </div>
+    <div class="polaroid">
+      <div class="photo">
+        <span>🍪</span>
+        <img src="tatli-07.jpg" alt="Kurabiye" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="polaroid">
+      <div class="photo">
+        <span>🍰</span>
+        <img src="tatli-06.jpg" alt="Çilekli tatlı" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="strip"></div>
+
+<section id="tarifler">
+  <div class="heading">
+    <div class="eyebrow">✿ MY RECIPE JOURNAL ✿</div>
+    <h2>Tarif Defterim</h2>
+    <p>Her tarifin ayrı bir rengi, ayrı bir sayfası var.</p>
+  </div>
+
+  <input class="search" id="search" placeholder="♡ Bir tatlı ara..." aria-label="Tarif ara">
+
+  <div class="recipes" id="recipeList"></div>
+</section>
+
+<div class="about" id="hakkimda">
+  <div class="ribbon">🎀</div>
+  <h2>Vanilla Notes Hakkında</h2>
+  <p>
+    Buradaki bütün tatlılar kendi mutfağımda
+    hazırladığım ve fotoğrafladığım tariflerden oluşuyor.
+    Vanilla Notes, benim küçük dijital tarif defterim.
+  </p>
+  <div>♡</div>
+</div>
+
+</main>
+
+<footer>
+  Vanilla Notes © 2026 · Homemade with love ♡
+</footer>
+
+<dialog id="recipeBook">
+  <button class="close" onclick="document.getElementById('recipeBook').close()" aria-label="Kapat">×</button>
+
+  <div class="book">
+    <div class="paper left" id="leftPage"></div>
+    <div class="paper right" id="rightPage"></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="prev" onclick="flip(-1)">← Önceki</button>
+    <small id="pageNumber"></small>
+    <button class="btn" id="next" onclick="flip(1)">Sonraki →</button>
+  </div>
+</dialog>
+
+<script>
+const recipes = [
+  {name:"Orman Meyveli Tatlı",img:"tatli-02.jpg",color:"#eadcf4",icon:"🫐"},
+  {name:"Çilekli Bardak Tatlısı",img:"tatli-06.jpg",color:"#f8dce3",icon:"🍓"},
+  {name:"Çikolatalı Kurabiye",img:"tatli-07.jpg",color:"#efdfc9",icon:"🍪"},
+  {name:"Çikolata Soslu Tatlı",img:"tatli-11.jpg",color:"#e8cfc0",icon:"🍫"},
+  {name:"Kalp Desenli Tart",img:"tatli-14.jpg",color:"#f7edc7",icon:"♡"},
+  {name:"Çilekli Mini Tatlılar",img:"tatli-21.jpg",color:"#f6cbd4",icon:"🍓"},
+  {name:"Kuplarda Çikolatalı Tatlı",img:"tatli-23.jpg",color:"#e3d8ef",icon:"🍫"},
+  {name:"Ev Yapımı Kek",img:"tatli-24.jpg",color:"#f6e6b9",icon:"🍰"},
+  {name:"Pudra Şekerli Tatlı",img:"tatli-01.jpg",color:"#e3ecd6",icon:"✿"}
+];
+
+const list = document.getElementById("recipeList");
+
+function render(){
+  const search = document.getElementById("search").value.toLocaleLowerCase("tr");
+
+  list.innerHTML = recipes.map((r,i)=>{
+    if(!r.name.toLocaleLowerCase("tr").includes(search)) return "";
+    return `
+      <article class="recipe" style="--paper:${r.color}" onclick="openRecipe(${i})">
+        <div class="photo">
+          <span>${r.icon}</span>
+          <img loading="lazy" src="${r.img}" alt="${r.name}" onerror="this.style.display='none'">
+        </div>
+        <h3>${r.name}</h3>
+        <small>♡ Ev yapımı</small><br>
+        <button>Defteri Aç →</button>
+      </article>
+    `;
+  }).join("") || "<p>Aradığın tatlı bulunamadı.</p>";
+}
+
+document.getElementById("search").addEventListener("input",render);
+render();
+
+let current = 0;
+let page = 0;
+let turning = false;
+
+function openRecipe(i){
+  current = i;
+  page = 0;
+  showPage();
+  document.getElementById("recipeBook").showModal();
+}
+
+function showPage(){
+  const r = recipes[current];
+  document.getElementById("leftPage").style.background = r.color;
+  document.getElementById("leftPage").innerHTML = `
+    <div>${r.icon} · Vanilla Notes</div>
+    <h2>${r.name}</h2>
+    <div class="photo">
+      <span>${r.icon}</span>
+      <img src="${r.img}" alt="${r.name}" onerror="this.style.display='none'">
+    </div>
+    <p>♡ Kendi mutfağımdan</p>
+  `;
+
+  const pages = [
+    "<h2>Malzemeler ✿</h2><p>Malzeme listemi yakında ekleyeceğim.</p>",
+    "<h2>Yapılışı ♡</h2><p>Tarifimin hazırlanışını yakında paylaşacağım.</p>",
+    "<h2>Küçük Notlar 🎀</h2><p>Tarifime özel püf noktaları burada yer alacak.</p>"
+  ];
+
+  document.getElementById("rightPage").innerHTML = pages[page];
+  document.getElementById("pageNumber").textContent = (page+1)+" / 3";
+  document.getElementById("prev").disabled = page === 0;
+  document.getElementById("next").disabled = page === 2;
+  document.getElementById("prev").style.opacity = page === 0 ? ".4" : "1";
+  document.getElementById("next").style.opacity = page === 2 ? ".4" : "1";
+}
+
+function flip(direction){
+  const target = page + direction;
+  if(turning || target < 0 || target > 2) return;
+  turning = true;
+  const paper = document.getElementById("rightPage");
+  paper.classList.add("turn");
+
+  setTimeout(()=>{
+    page = target;
+    showPage();
+    paper.classList.remove("turn");
+    setTimeout(()=>{turning=false},280);
+  },280);
+}
+</script>
+
+</body>
+</html>
